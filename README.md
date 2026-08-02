@@ -49,13 +49,16 @@ In addition to the AI pipeline, GenLearn emphasizes user-centered UI/UX design t
 
 **GenLearn team members:**
 
-| | | |
-|---|---|---|
-| Omar Ahmed Ibrahim | Al-Zahraa Hassan Mohamed |
-| Ziyad Mohamed Fouda | Mahmoud Hamdino Ibrahim |
-| Menna Ahmed Mohamed Ali | Khaled Nashat Attallah |
-| Abdallah Nabil Elsaid Agila | Mohamed Gamal Mansour |
-| Mohamed Mahmoud Metwally | Mohamed Yasser Elshahaby |
+- Omar Ahmed Ibrahim
+- Al-Zahraa Hassan Mohamed
+- Ziyad Mohamed Fouda
+- Mahmoud Hamdino Ibrahim
+- Menna Ahmed Mohamed Ali
+- Khaled Nashat Attallah
+- Abdallah Nabil Elsaid Agila
+- Mohamed Gamal Mansour
+- Mohamed Mahmoud Metwally
+- Mohamed Yasser Elshahaby
 
 **Under the supervision of:**
 
@@ -541,10 +544,6 @@ Deployed on **Vercel** with automatic builds from GitHub (CD), global CDN, HTTPS
 
 The Flutter mobile application enables learners to interact with the platform from anywhere — uploading materials, generating AI-powered courses, watching video lectures, completing quizzes, chatting with the AI, and tracking progress — from a single codebase for Android and iOS.
 
-![Mobile Onboarding](images/mobile-onboarding.jpg) ![Mobile Auth](images/mobile-auth.jpg) ![Mobile Reset Password](images/mobile-reset-password.jpg)
-
-**Figures 6.1–6.2 — Onboarding, Authentication & Password Reset**
-
 ### 6.1 Onboarding Experience
 
 Three consecutive screens introduce the platform: AI-powered course generation from books and PDFs, personalized study planning & progress tracking, and gamification features.
@@ -553,37 +552,27 @@ Three consecutive screens introduce the platform: AI-powered course generation f
 
 Secure account creation, login, and multi-stage password recovery (email → OTP → new password). Consistent color palette, rounded inputs, and gradient action buttons.
 
-![Mobile Home Dashboard](images/mobile-home-dashboard.jpg)
-
-**Figure 6.3 — Home Dashboard**
+### 6.3 Home Dashboard
 
 The dashboard is the primary navigation hub with personalized welcome info, educational tips, recent courses, a bottom navigation bar (Home, Courses, Chatbot, Profile), and a floating action button for course generation.
 
-![Mobile Upload](images/mobile-upload.jpg)
-
-**Figures 6.4–6.5 — PDF Upload Interface**
+### 6.4 AI Course Generation
 
 The generation module guides users through the complete workflow with a stage-by-stage progress interface that visualizes every pipeline stage.
 
-![Mobile Courses](images/mobile-courses.jpg)
-
-**Figure 6.6 — Courses List**
+### 6.5 Course Management
 
 Card-based course layouts with thumbnails, categories, status, and completion progress; hierarchical chapter/lecture navigation mirroring the AI-generated curriculum.
 
-![Mobile Chatbot](images/mobile-chatbot.png)
-
-**Figure 6.7 — AI Chatbot Interface**
+### 6.6 AI Chatbot
 
 The RAG-powered chatbot answers questions grounded in course material using familiar messaging conventions.
 
-![Mobile Profile](images/mobile-profile.png)
-
-**Figure 6.8 — User Profile**
+### 6.7 User Profile
 
 Profile overview with avatar, display name, biography, account controls, and secure logout.
 
-### 6.3 Mobile UI/UX Design Considerations
+### 6.8 Mobile UI/UX Design Considerations
 
 A unified purple-gradient color palette, rounded components, generous spacing, persistent bottom navigation, consistent visual feedback (loading indicators, progress tracking, success dialogs), and responsive layouts for various screen sizes.
 
