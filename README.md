@@ -571,13 +571,13 @@ The generation module guides users through the complete workflow with a stage-by
 
 Card-based course layouts with thumbnails, categories, status, and completion progress; hierarchical chapter/lecture navigation mirroring the AI-generated curriculum.
 
-![Mobile Chatbot](images/mobile-chatbot.jpg)
+![Mobile Chatbot](images/mobile-chatbot.png)
 
 **Figure 6.7 — AI Chatbot Interface**
 
 The RAG-powered chatbot answers questions grounded in course material using familiar messaging conventions.
 
-![Mobile Profile](images/mobile-profile.jpg)
+![Mobile Profile](images/mobile-profile.png)
 
 **Figure 6.8 — User Profile**
 
