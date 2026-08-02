@@ -73,13 +73,13 @@ Computer and Control Systems Department, Faculty of Engineering, Mansoura Univer
 
 | Repository | Description |
 |------------|-------------|
-| [Gen-Learn-BackEnd](https://github.com/Gen-Learn/Gen-Learn-BackEnd) | NestJS + PostgreSQL backend (API gateway, async pipeline, auth, WebSockets) |
-| [GenLearn-Ai-PipeLine-Durable-Function](https://github.com/Gen-Learn/GenLearn-Ai-PipeLine-Durable-Function) | Azure Durable Functions orchestrating the AI generation workflow |
-| [Genlearn-Video-Render-Container](https://github.com/Gen-Learn/Genlearn-Video-Render-Container) | Playwright + FFmpeg rendering workers (Container Apps) |
-| [GenLearn-Front-End](https://github.com/Gen-Learn/GenLearn-Front-End) | React 19 + Vite web application (deployed on Vercel) |
-| [GenLearn-mobile-app](https://github.com/Gen-Learn/GenLearn-mobile-app) | Flutter mobile application for Android & iOS |
-| [GenLearn-Ai-Code](https://github.com/Gen-Learn/GenLearn-Ai-Code) | AI pipeline experiments, LangChain workflows & TTS generation |
-| [Documentation](https://github.com/Gen-Learn/Documentation) | This repository — project documentation & graduation book |
+| Gen-Learn-BackEnd | NestJS + PostgreSQL backend (API gateway, async pipeline, auth, WebSockets) |
+| GenLearn-Ai-PipeLine-Durable-Function | Azure Durable Functions orchestrating the AI generation workflow |
+| Genlearn-Video-Render-Container | Playwright + FFmpeg rendering workers (Container Apps) |
+| GenLearn-Front-End | React 19 + Vite web application (deployed on Vercel) |
+| GenLearn-mobile-app | Flutter mobile application for Android & iOS |
+| GenLearn-Ai-Code | AI pipeline experiments, LangChain workflows & TTS generation |
+| Documentation | This repository — project documentation & graduation book |
 
 ---
 
@@ -594,7 +594,7 @@ A unified purple-gradient color palette, rounded components, generous spacing, p
 
 ## Getting Started
 
-Each component is a separate repository with its own setup instructions. See the [Repositories](#repositories) section for links.
+Each component is a separate repository with its own setup instructions. See the [Repositories](#repositories) section.
 
 **Prerequisites:** Node.js ≥ 18, npm ≥ 9, Git, an Azure subscription (for backend/pipeline), Flutter SDK (for mobile).
 
@@ -628,4 +628,4 @@ This project is proprietary software. All rights reserved.
 ---
 
 > **Documentation source:** *GenLearn Graduation Project Book* — Mansoura University, Faculty of Engineering, Computer and Control Systems Department.
-> **Maintainer:** [Gen-Learn](https://github.com/Gen-Learn)
+> **Maintainer:** Gen-Learn
