@@ -21,12 +21,11 @@
 - [Repositories](#repositories)
 - [Core Features](#core-features)
 - [High-Level Architecture](#high-level-architecture)
-- [1. The AI Pipeline](#1-the-ai-pipeline)
-- [2. System Design & Architecture](#2-system-design--architecture)
+- [1. System Design & Architecture](#1-system-design--architecture)
+- [2. The AI Pipeline](#2-the-ai-pipeline)
 - [3. Backend](#3-backend)
-- [4. UI/UX Design Foundations](#4-uiux-design-foundations)
-- [5. Frontend Application](#5-frontend-application)
-- [6. Mobile Application](#6-mobile-application)
+- [4. Frontend Application](#4-frontend-application)
+- [5. Mobile Application](#5-mobile-application)
 - [Technology Stack](#technology-stack)
 - [Getting Started](#getting-started)
 - [License](#license)
@@ -103,7 +102,7 @@ GenLearn adopts a **cloud-native, event-driven architecture** built on Microsoft
 
 ![High-Level System Architecture](images/high-level-architecture.png)
 
-**Figure 2.1 — High-Level System Architecture**
+**Figure 1.1 — High-Level System Architecture**
 
 | Component | Primary Responsibility |
 |-----------|------------------------|
@@ -118,21 +117,105 @@ GenLearn adopts a **cloud-native, event-driven architecture** built on Microsoft
 
 ---
 
-## 1. The AI Pipeline
+## 1. System Design & Architecture
 
-### 1.1 Problem Statement
+### 1.1 Design Goals
+
+- **Scalability** — handle concurrent users and long-running rendering tasks without degradation; support horizontal scaling.
+- **Reliability** — remain operational during transient failures; prevent data loss, preserve job progress, and provide fault recovery.
+- **Performance** — minimize user-perceived latency; execute time-consuming operations asynchronously.
+- **Maintainability** — modular separation of responsibilities for easier debugging, testing, deployment, and enhancement.
+- **Security** — protect user data, generated content, and cloud resources from unauthorized access.
+- **Cost Efficiency** — use managed services and elastic allocation to minimize operational cost.
+
+### 1.2 Key Architectural Decisions
+
+#### 1.2.1 Asynchronous Request Processing
+
+![Async Requests](images/async-requests.png)
+
+**Figure 1.2 — Client-Server Async Requests**
+
+**Problem:** The complete video-generation workflow can take several minutes, exceeding HTTP request limits and blocking server resources.
+
+**Solution:** After validating and storing the request, the backend returns **HTTP 202 Accepted** immediately. The remaining workflow runs independently in the orchestration layer, while the client receives **real-time WebSocket updates** as the job progresses.
+
+#### 1.2.2 Stateful Orchestration with Azure Durable Functions
+
+![Azure Function vs Durable Functions](images/azure-function-vs-durable.png)
+
+**Figure 1.3 — Azure Functions vs Azure Durable Functions**
+
+The AI pipeline consists of dependent stages that must run in order and survive failures. GenLearn adopts **Azure Durable Functions** — a stateful, serverless, reliable, event-driven orchestration platform built on the **Durable Task Framework (DTFx)**, which uses **event sourcing**, **checkpointing & replay**, and **deterministic execution** so workflows survive restarts without losing progress.
+
+![Orchestration Architecture](images/orchestration-architecture.png)
+
+**Figure 1.4 — GenLearn Orchestration Architecture**
+
+The orchestration layer is organized **hierarchically**: a primary orchestrator coordinates specialized sub-orchestrators (document preprocessing, chunk processing, course generation, slide generation), each invoking multiple activity functions.
+
+![Durable Azure Function](images/durable-azure-function.png)
+
+**Figure 1.5 — GenLearn Durable Azure Function**
+
+![Orchestration Execution](images/orchestration-execution.png)
+
+**Figure 1.6 — Orchestration Execution**
+
+#### 1.2.3 Separation of AI Orchestration and Video Rendering
+
+![Rendering Separation](images/rendering-separation.png)
+
+**Figure 1.7 — Video Rendering Separation**
+
+**Problem:** AI orchestration (lightweight, event-driven) and video rendering (CPU-intensive, long-running) have very different computational requirements and shouldn't share an execution environment.
+
+**Solution:** Once the AI pipeline completes, the Durable Function publishes a **render manifest** to Azure Service Bus. Dedicated **rendering workers** (Container Apps) consume the request, produce the video, upload it to Blob Storage, and publish a completion event. Benefits: independent scaling, fault isolation, cost efficiency (scale-to-zero), and clear separation of responsibilities.
+
+#### 1.2.4 Message-Based Communication Using Azure Service Bus
+
+![Service Bus Lock Renewal](images/service-bus-lock-renewal.png)
+
+**Figure 1.8 — Service Bus Lock Renewal**
+
+![Message Based Communication](images/message-based-communication.png)
+
+**Figure 1.9 — GenLearn Message-Based Communication**
+
+Azure Service Bus provides reliable enterprise messaging with guaranteed delivery, dead-letter queues, message locking (Peek-Lock with automatic lock renewal), duplicate detection, and advanced retry — enabling loose coupling, fault tolerance, and independent scaling of the rendering service.
+
+#### 1.2.5 Identity-Based Authentication Using Managed Identity
+
+Azure **Managed Identity** provides secretless authentication between services via Microsoft Entra ID tokens and fine-grained Azure RBAC — eliminating API keys, connection strings, and client secrets while enforcing the Principle of Least Privilege.
+
+### 1.3 Request Flow
+
+![GenLearn Request Flow](images/request-flow.png)
+
+**Figure 1.10 — GenLearn Request Flow**
+
+1. **Request Submission** — the user uploads a document; the backend validates, persists a job record, stores the PDF in Blob Storage, and starts a Durable Function instance, returning **HTTP 202 Accepted**.
+2. **AI Content Generation** — the Durable Function runs the pipeline (preprocessing → chunk processing → course generation → slide generation → quiz/image creation), storing artifacts in Blob Storage.
+3. **Rendering** — the orchestrator publishes a render request to Service Bus; rendering workers generate and upload the video.
+4. **Completion Notification** — the rendering service publishes a completion event; the backend updates the job status and notifies the client over WebSocket.
+
+---
+
+## 2. The AI Pipeline
+
+### 2.1 Problem Statement
 
 Students today are overwhelmed by the volume and complexity of educational materials. These resources are often static, unstructured, and designed for passive consumption, making it difficult for learners to extract key concepts, maintain engagement, and assess their understanding effectively. Traditional study methods are time-consuming, inefficient, and highly dependent on individual study skills, leading to poor retention, lack of motivation, and uneven learning outcomes.
 
-### 1.2 Objective
+### 2.2 Objective
 
 Using advanced Large Language Models (LLMs) and modern AI tools, the system automatically generates comprehensive courses from user-provided materials. Each generated course is structured into sections containing detailed lectures, interactive exercises, and quizzes — with natural-sounding narration, selectable instructor voices, and easy course sharing.
 
-### 1.3 Generation Pipeline Overview
+### 2.3 Generation Pipeline Overview
 
 ![Pipeline Overview](images/pipeline-overview.png)
 
-**Figure 1.1 — Pipeline Overview**
+**Figure 2.1 — Pipeline Overview**
 
 The pipeline consists of four main stages:
 
@@ -141,11 +224,11 @@ The pipeline consists of four main stages:
 3. **Generating Lecture Content**
 4. **Generating Videos**
 
-### 1.3.1 Loading Stage
+### 2.3.1 Loading Stage
 
 ![Loading Stage](images/loading-stage.png)
 
-**Figure 1.2 — Loading Stage**
+**Figure 2.2 — Loading Stage**
 
 **Objective:** Transform original student materials into processed, high-fidelity textual data that AI models can efficiently interpret and utilize.
 
@@ -156,11 +239,11 @@ The pipeline consists of four main stages:
 
 **Output:** Refined textual data prepared for the generation pipeline.
 
-### 1.3.2 Chunking and Course Structure
+### 2.3.2 Chunking and Course Structure
 
 ![Chunking and Course Structure](images/chunking-course-structure.png)
 
-**Figure 1.3 — Chunking and Course Structure Stage**
+**Figure 2.3 — Chunking and Course Structure Stage**
 
 **Objective:** Organize the refined text into a logical, comprehensive curriculum framework.
 
@@ -173,11 +256,11 @@ The pipeline consists of four main stages:
 
 **Output:** A logically organized curriculum framework of sections and lectures.
 
-### 1.3.3 Generating Lecture Content
+### 2.3.3 Generating Lecture Content
 
 ![Lecture Generation](images/lecture-generation.png)
 
-**Figure 1.4 — Generation Stage**
+**Figure 2.4 — Generation Stage**
 
 **Objective:** Generate lecture HTML (visual elements), narrative scripts (for TTS), and quiz questions. HTML layout and script generation run in **parallel** for each lecture.
 
@@ -189,11 +272,11 @@ The pipeline consists of four main stages:
 
 **Output:** HTML layouts, narrative scripts, and a diverse set of assessment questions.
 
-### 1.3.4 Generating Videos
+### 2.3.4 Generating Videos
 
 ![Video Rendering Stage](images/video-rendering-stage.png)
 
-**Figure 1.5 — Video Rendering Stage**
+**Figure 2.5 — Video Rendering Stage**
 
 **Objective:** Transform generated assets into a complete educational video by combining visuals with synthesized narration.
 
@@ -206,7 +289,7 @@ The pipeline consists of four main stages:
 
 **Output:** High-resolution frames, encoded slide animations, narration-synced slide videos, and a fully assembled lecture video.
 
-### 1.4 AI Chatbot (RAG)
+### 2.4 AI Chatbot (RAG)
 
 The chatbot uses a **Retrieval-Augmented Generation (RAG)** architecture so answers are grounded in the generated educational material:
 
@@ -215,7 +298,7 @@ The chatbot uses a **Retrieval-Augmented Generation (RAG)** architecture so answ
 
 This significantly reduces hallucinations, improves factual accuracy, and lets the chatbot answer questions about newly generated courses without retraining.
 
-### 1.5 Tech Stack
+### 2.5 Tech Stack
 
 - **Language:** TypeScript
 - **Frameworks & Tools:** LangChain, FFmpeg, Playwright, Nunjucks
@@ -223,90 +306,6 @@ This significantly reduces hallucinations, improves factual accuracy, and lets t
 - **Image Generation:** mai-image-2e
 - **TTS:** Azure TTS (mai-AI voice 2)
 - **OCR:** Azure Content Understanding
-
----
-
-## 2. System Design & Architecture
-
-### 2.1 Design Goals
-
-- **Scalability** — handle concurrent users and long-running rendering tasks without degradation; support horizontal scaling.
-- **Reliability** — remain operational during transient failures; prevent data loss, preserve job progress, and provide fault recovery.
-- **Performance** — minimize user-perceived latency; execute time-consuming operations asynchronously.
-- **Maintainability** — modular separation of responsibilities for easier debugging, testing, deployment, and enhancement.
-- **Security** — protect user data, generated content, and cloud resources from unauthorized access.
-- **Cost Efficiency** — use managed services and elastic allocation to minimize operational cost.
-
-### 2.2 Key Architectural Decisions
-
-#### 2.2.1 Asynchronous Request Processing
-
-![Async Requests](images/async-requests.png)
-
-**Figure 2.2 — Client-Server Async Requests**
-
-**Problem:** The complete video-generation workflow can take several minutes, exceeding HTTP request limits and blocking server resources.
-
-**Solution:** After validating and storing the request, the backend returns **HTTP 202 Accepted** immediately. The remaining workflow runs independently in the orchestration layer, while the client receives **real-time WebSocket updates** as the job progresses.
-
-#### 2.2.2 Stateful Orchestration with Azure Durable Functions
-
-![Azure Function vs Durable Functions](images/azure-function-vs-durable.png)
-
-**Figure 2.3 — Azure Functions vs Azure Durable Functions**
-
-The AI pipeline consists of dependent stages that must run in order and survive failures. GenLearn adopts **Azure Durable Functions** — a stateful, serverless, reliable, event-driven orchestration platform built on the **Durable Task Framework (DTFx)**, which uses **event sourcing**, **checkpointing & replay**, and **deterministic execution** so workflows survive restarts without losing progress.
-
-![Orchestration Architecture](images/orchestration-architecture.png)
-
-**Figure 2.4 — GenLearn Orchestration Architecture**
-
-The orchestration layer is organized **hierarchically**: a primary orchestrator coordinates specialized sub-orchestrators (document preprocessing, chunk processing, course generation, slide generation), each invoking multiple activity functions.
-
-![Durable Azure Function](images/durable-azure-function.png)
-
-**Figure 2.5 — GenLearn Durable Azure Function**
-
-![Orchestration Execution](images/orchestration-execution.png)
-
-**Figure 2.6 — Orchestration Execution**
-
-#### 2.2.3 Separation of AI Orchestration and Video Rendering
-
-![Rendering Separation](images/rendering-separation.png)
-
-**Figure 2.7 — Video Rendering Separation**
-
-**Problem:** AI orchestration (lightweight, event-driven) and video rendering (CPU-intensive, long-running) have very different computational requirements and shouldn't share an execution environment.
-
-**Solution:** Once the AI pipeline completes, the Durable Function publishes a **render manifest** to Azure Service Bus. Dedicated **rendering workers** (Container Apps) consume the request, produce the video, upload it to Blob Storage, and publish a completion event. Benefits: independent scaling, fault isolation, cost efficiency (scale-to-zero), and clear separation of responsibilities.
-
-#### 2.2.4 Message-Based Communication Using Azure Service Bus
-
-![Service Bus Lock Renewal](images/service-bus-lock-renewal.png)
-
-**Figure 2.8 — Service Bus Lock Renewal**
-
-![Message Based Communication](images/message-based-communication.png)
-
-**Figure 2.9 — GenLearn Message-Based Communication**
-
-Azure Service Bus provides reliable enterprise messaging with guaranteed delivery, dead-letter queues, message locking (Peek-Lock with automatic lock renewal), duplicate detection, and advanced retry — enabling loose coupling, fault tolerance, and independent scaling of the rendering service.
-
-#### 2.2.5 Identity-Based Authentication Using Managed Identity
-
-Azure **Managed Identity** provides secretless authentication between services via Microsoft Entra ID tokens and fine-grained Azure RBAC — eliminating API keys, connection strings, and client secrets while enforcing the Principle of Least Privilege.
-
-### 2.3 Request Flow
-
-![GenLearn Request Flow](images/request-flow.png)
-
-**Figure 2.10 — GenLearn Request Flow**
-
-1. **Request Submission** — the user uploads a document; the backend validates, persists a job record, stores the PDF in Blob Storage, and starts a Durable Function instance, returning **HTTP 202 Accepted**.
-2. **AI Content Generation** — the Durable Function runs the pipeline (preprocessing → chunk processing → course generation → slide generation → quiz/image creation), storing artifacts in Blob Storage.
-3. **Rendering** — the orchestrator publishes a render request to Service Bus; rendering workers generate and upload the video.
-4. **Completion Notification** — the rendering service publishes a completion event; the backend updates the job status and notifies the client over WebSocket.
 
 ---
 
@@ -446,35 +445,11 @@ The RAG pipeline: **index resolution** (validates `vectorStoreIndexPath`) → **
 
 ---
 
-## 4. UI/UX Design Foundations
-
-The UI/UX design of the platform was carefully crafted to support clarity, simplicity, and motivation — reducing cognitive load while enhancing learning engagement.
-
-![UI Design Palette](images/ui-design-palette.png)
-
-### 4.1 Design System
-
-- **Color palette** — gradient from `#22B5E5` to `#E522B5` with purple accents `#BA68C8`.
-- **Typography** — clear font sizes, sufficient line spacing, and consistent text hierarchy for readability across devices.
-- **Mobile-first** — all screens designed for smaller devices first, then adapted for larger screens.
-
-### 4.2 Information Architecture & User Flow
-
-Three main navigation sections: **Home**, **Generate**, and **Courses** (plus a **Profile** page). The primary flow:
-
-```
-Upload material → Loading overlay (progress feedback) → Course appears on Courses page → Video lessons + quizzes + chatbot
-```
-
-An **AI-generated quiz** follows each video lesson as an immediate check for understanding, and an **AI chatbot** provides on-demand contextual answers throughout the course-viewing experience.
-
----
-
-## 5. Frontend Application
+## 4. Frontend Application
 
 The frontend is the primary interaction layer that translates complex AI outputs into meaningful learning experiences.
 
-### 5.1 Technologies
+### 4.1 Technologies
 
 - **React 19 + TypeScript** (strict mode) — UI framework
 - **Vite 7** — build tool with instant HMR and path aliases (`@` → `./src`)
@@ -484,17 +459,17 @@ The frontend is the primary interaction layer that translates complex AI outputs
 - **Axios** — HTTP client with cookie auth, interceptors, and a token-refresh queue pattern
 - **Socket.io Client, Video.js, React Markdown, Lucide React, AOS, Animate.css**
 
-### 5.2 Architecture & Project Structure
+### 4.2 Architecture & Project Structure
 
 ![Layer Diagram](images/layer-diagram.png)
 
-**Figure 5.2 — Layer Diagram Architecture**
+**Figure 4.2 — Layer Diagram Architecture**
 
 Layered architecture: **Services → Custom Hooks → Pages → Reusable Components**, using Service Layer, Custom Hooks, Context + Provider, Singleton (Socket.io), Barrel Exports, and Compound Component patterns.
 
 ![Provider Hierarchy](images/provider-hierarchy.png)
 
-**Figure 5.3 — Provider Hierarchy**
+**Figure 4.3 — Provider Hierarchy**
 
 ```
 <QueryClientProvider>          # TanStack React Query
@@ -505,9 +480,9 @@ Layered architecture: **Services → Custom Hooks → Pages → Reusable Compone
 
 ![Project Structure](images/project-structure.png)
 
-**Figure 5.4 — Project File Structure**
+**Figure 4.4 — Project File Structure**
 
-### 5.3 Main Pages
+### 4.3 Main Pages
 
 | Page | Description |
 |------|-------------|
@@ -520,7 +495,7 @@ Layered architecture: **Services → Custom Hooks → Pages → Reusable Compone
 | **Auth** | Split-layout login/signup with smart email validation & password strength |
 | **Onboarding** | Multi-step conditional questionnaire |
 
-### 5.4 Performance & UX Features
+### 4.4 Performance & UX Features
 
 - TanStack React Query caching (10-min staleTime) to eliminate redundant re-fetching
 - 13 skeleton loaders + 7 empty states
@@ -532,47 +507,47 @@ Layered architecture: **Services → Custom Hooks → Pages → Reusable Compone
 
 ![Lazy Loading](images/lazy-loading.png)
 
-**Figure 5.7 — Lazy Loading Code Example**
+**Figure 4.7 — Lazy Loading Code Example**
 
-### 5.5 Deployment
+### 4.5 Deployment
 
 Deployed on **Vercel** with automatic builds from GitHub (CD), global CDN, HTTPS by default, and easy rollback.
 
 ---
 
-## 6. Mobile Application
+## 5. Mobile Application
 
 The Flutter mobile application enables learners to interact with the platform from anywhere — uploading materials, generating AI-powered courses, watching video lectures, completing quizzes, chatting with the AI, and tracking progress — from a single codebase for Android and iOS.
 
-### 6.1 Onboarding Experience
+### 5.1 Onboarding Experience
 
 Three consecutive screens introduce the platform: AI-powered course generation from books and PDFs, personalized study planning & progress tracking, and gamification features.
 
-### 6.2 Authentication Module
+### 5.2 Authentication Module
 
 Secure account creation, login, and multi-stage password recovery (email → OTP → new password). Consistent color palette, rounded inputs, and gradient action buttons.
 
-### 6.3 Home Dashboard
+### 5.3 Home Dashboard
 
 The dashboard is the primary navigation hub with personalized welcome info, educational tips, recent courses, a bottom navigation bar (Home, Courses, Chatbot, Profile), and a floating action button for course generation.
 
-### 6.4 AI Course Generation
+### 5.4 AI Course Generation
 
 The generation module guides users through the complete workflow with a stage-by-stage progress interface that visualizes every pipeline stage.
 
-### 6.5 Course Management
+### 5.5 Course Management
 
 Card-based course layouts with thumbnails, categories, status, and completion progress; hierarchical chapter/lecture navigation mirroring the AI-generated curriculum.
 
-### 6.6 AI Chatbot
+### 5.6 AI Chatbot
 
 The RAG-powered chatbot answers questions grounded in course material using familiar messaging conventions.
 
-### 6.7 User Profile
+### 5.7 User Profile
 
 Profile overview with avatar, display name, biography, account controls, and secure logout.
 
-### 6.8 Mobile UI/UX Design Considerations
+### 5.8 Mobile UI/UX Design Considerations
 
 A unified purple-gradient color palette, rounded components, generous spacing, persistent bottom navigation, consistent visual feedback (loading indicators, progress tracking, success dialogs), and responsive layouts for various screen sizes.
 
