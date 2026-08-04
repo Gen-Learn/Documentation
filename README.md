@@ -42,6 +42,11 @@ In addition to the AI pipeline, GenLearn emphasizes user-centered UI/UX design t
 
 **Live demo:** [https://gen-learn-front-end.vercel.app/](https://gen-learn-front-end.vercel.app/)
 
+<video controls width="100%">
+  <source src="Videos/lecture_lec_1_1.mp4" type="video/mp4">
+  Your browser does not support the video tag.
+</video>
+
 ---
 
 ## Team
@@ -76,15 +81,15 @@ Computer and Control Systems Department, Faculty of Engineering, Mansoura Univer
 
 ## Repositories
 
-| Repository | Description |
-|------------|-------------|
-| Gen-Learn-BackEnd | NestJS + PostgreSQL backend (API gateway, async pipeline, auth, WebSockets) |
-| GenLearn-Ai-PipeLine-Durable-Function | Azure Durable Functions orchestrating the AI generation workflow |
-| Genlearn-Video-Render-Container | Playwright + FFmpeg rendering workers (Container Apps) |
-| GenLearn-Front-End | React 19 + Vite web application (deployed on Vercel) |
-| GenLearn-mobile-app | Flutter mobile application for Android & iOS |
-| GenLearn-Ai-Code | AI pipeline experiments, LangChain workflows & TTS generation |
-| Documentation | This repository — project documentation & graduation book |
+| Repository                            | Description                                                                 |
+| ------------------------------------- | --------------------------------------------------------------------------- |
+| Gen-Learn-BackEnd                     | NestJS + PostgreSQL backend (API gateway, async pipeline, auth, WebSockets) |
+| GenLearn-Ai-PipeLine-Durable-Function | Azure Durable Functions orchestrating the AI generation workflow            |
+| Genlearn-Video-Render-Container       | Playwright + FFmpeg rendering workers (Container Apps)                      |
+| GenLearn-Front-End                    | React 19 + Vite web application (deployed on Vercel)                        |
+| GenLearn-mobile-app                   | Flutter mobile application for Android & iOS                                |
+| GenLearn-Ai-Code                      | AI pipeline experiments, LangChain workflows & TTS generation               |
+| Documentation                         | This repository — project documentation & graduation book                   |
 
 ---
 
@@ -110,16 +115,16 @@ GenLearn adopts a **cloud-native, event-driven architecture** built on Microsoft
 
 **Figure 1.1 — High-Level System Architecture**
 
-| Component | Primary Responsibility |
-|-----------|------------------------|
-| **Client Application** | User interaction and progress monitoring |
-| **Azure App Service** | API gateway, authentication, and system coordination |
-| **Azure Durable Functions** | Orchestrates the AI workflow and rendering pipeline |
-| **Azure AI Foundry** | Generates educational content using foundation models |
-| **Azure Service Bus** | Asynchronous communication between services |
-| **Rendering Workers** (Container Apps) | Produce the final educational video |
-| **Azure Blob Storage** | Store uploaded assets and generated media |
-| **Azure Database for PostgreSQL** | Store application and workflow data |
+| Component                              | Primary Responsibility                                |
+| -------------------------------------- | ----------------------------------------------------- |
+| **Client Application**                 | User interaction and progress monitoring              |
+| **Azure App Service**                  | API gateway, authentication, and system coordination  |
+| **Azure Durable Functions**            | Orchestrates the AI workflow and rendering pipeline   |
+| **Azure AI Foundry**                   | Generates educational content using foundation models |
+| **Azure Service Bus**                  | Asynchronous communication between services           |
+| **Rendering Workers** (Container Apps) | Produce the final educational video                   |
+| **Azure Blob Storage**                 | Store uploaded assets and generated media             |
+| **Azure Database for PostgreSQL**      | Store application and workflow data                   |
 
 ---
 
@@ -239,6 +244,7 @@ The pipeline consists of four main stages:
 **Objective:** Transform original student materials into processed, high-fidelity textual data that AI models can efficiently interpret and utilize.
 
 **Steps:**
+
 1. **Download** the user's document from Azure Storage.
 2. **OCR** (Azure Content Understanding) transforms static images of text — scanned PDFs, old research papers, image-based slides — into machine-readable, editable text.
 3. **Text cleaning** filters out extraneous information and OCR artifacts or noise.
@@ -254,6 +260,7 @@ The pipeline consists of four main stages:
 **Objective:** Organize the refined text into a logical, comprehensive curriculum framework.
 
 **Steps:**
+
 1. **Paragraph-Level Chunking** — split refined data into discrete, manageable units.
 2. **Semantic Merging** — use embedding models to consolidate conceptually related segments.
 3. **Chunk Filtering & Summarization** — remove irrelevant blocks (agendas, author listings, references) and generate concise summaries via LLMs.
@@ -271,6 +278,7 @@ The pipeline consists of four main stages:
 **Objective:** Generate lecture HTML (visual elements), narrative scripts (for TTS), and quiz questions. HTML layout and script generation run in **parallel** for each lecture.
 
 **Steps:**
+
 1. **Planner** — outlines the instructional narrative for every slide, cross-referencing previous lecture blueprints to eliminate redundancy, and selects the appropriate visual templates.
 2. **Script Generation** — produces comprehensive narrative scripts for every slide (the input for text-to-speech).
 3. **Slide Generation** — integrates scripts with chosen templates into a standardized JSON schema, then fills HTML templates using the **Nunjucks** templating engine. Pre-designed templates guarantee high-quality CSS styling and animations.
@@ -287,6 +295,7 @@ The pipeline consists of four main stages:
 **Objective:** Transform generated assets into a complete educational video by combining visuals with synthesized narration.
 
 **Steps:**
+
 1. **HTML Rendering using Playwright** — launches a headless Chromium browser to render complex CSS, JavaScript, SVG, and animations, capturing screenshots at intervals as animation frames (pixel-perfect rendering).
 2. **Speech Generation** — Azure Text-to-Speech converts narration scripts into natural-sounding neural voices, executed in parallel with visual rendering.
 3. **Frame Encoding using FFmpeg** — converts image frames into H.264-encoded video at a fixed frame rate (30/60 FPS).
@@ -327,14 +336,14 @@ The GenLearn backend mediates all interactions between the frontend, database, A
 
 ### 3.1 Backend Stack
 
-| Layer | Technology | Why |
-|-------|-----------|-----|
-| Language | **TypeScript** | Compile-time enforcement across 17 modules, 20 entities, 4 auth strategies, and the async pipeline |
-| Framework | **NestJS** | Opinionated modular structure + built-in dependency injection |
-| Database | **PostgreSQL + TypeORM** | `jsonb` columns, native enums, ACID compliance for multi-entity transactions, 30 migration files |
-| Auth | **JWT, OAuth 2.0, bcrypt.js** | Stateless dual-token strategy, Google/Facebook OAuth, hashed passwords (10 salt rounds) |
-| Real-time | **Socket.IO** | Room-based scoping, auto-reconnection, `jobStatusUpdated` / `jobCompleted` events |
-| Validation | **class-validator + Zod** | HTTP DTO validation pipeline; Zod for env vars & Service Bus message parsing |
+| Layer      | Technology                    | Why                                                                                                |
+| ---------- | ----------------------------- | -------------------------------------------------------------------------------------------------- |
+| Language   | **TypeScript**                | Compile-time enforcement across 17 modules, 20 entities, 4 auth strategies, and the async pipeline |
+| Framework  | **NestJS**                    | Opinionated modular structure + built-in dependency injection                                      |
+| Database   | **PostgreSQL + TypeORM**      | `jsonb` columns, native enums, ACID compliance for multi-entity transactions, 30 migration files   |
+| Auth       | **JWT, OAuth 2.0, bcrypt.js** | Stateless dual-token strategy, Google/Facebook OAuth, hashed passwords (10 salt rounds)            |
+| Real-time  | **Socket.IO**                 | Room-based scoping, auto-reconnection, `jobStatusUpdated` / `jobCompleted` events                  |
+| Validation | **class-validator + Zod**     | HTTP DTO validation pipeline; Zod for env vars & Service Bus message parsing                       |
 
 ### 3.2 Module Architecture
 
@@ -384,16 +393,16 @@ The schema consists of **20 tables across five domains**. Every table uses UUID 
 
 **36 endpoints** under `/api/v1/` with a uniform response envelope `{ statusCode, data, message }`. Key modules:
 
-| Module | Endpoints | Description |
-|--------|-----------|-------------|
-| Auth | 12 | Registration, verification, login/logout, token refresh, OAuth, password recovery |
-| Users | 7 | Profile CRUD, profile image, analytics |
-| Courses | 4 | Paginated listing, detail, image streaming, mock data |
-| Lectures | 4 | Detail, SAS URL, proxy streaming with Range support, completion state |
-| Generation | 4 | PDF upload, test generation, job status, file download |
-| Chatbot | 1 | AI response via LangChain agent with RAG |
-| Quizzes | 3 | Quiz retrieval, submission, attempt history |
-| Onboarding / Resources / Notes / Contact / Home / Health | 13 | Questionnaire, file metadata & streaming, timestamped notes CRUD, feedback, stats, health checks |
+| Module                                                   | Endpoints | Description                                                                                      |
+| -------------------------------------------------------- | --------- | ------------------------------------------------------------------------------------------------ |
+| Auth                                                     | 12        | Registration, verification, login/logout, token refresh, OAuth, password recovery                |
+| Users                                                    | 7         | Profile CRUD, profile image, analytics                                                           |
+| Courses                                                  | 4         | Paginated listing, detail, image streaming, mock data                                            |
+| Lectures                                                 | 4         | Detail, SAS URL, proxy streaming with Range support, completion state                            |
+| Generation                                               | 4         | PDF upload, test generation, job status, file download                                           |
+| Chatbot                                                  | 1         | AI response via LangChain agent with RAG                                                         |
+| Quizzes                                                  | 3         | Quiz retrieval, submission, attempt history                                                      |
+| Onboarding / Resources / Notes / Contact / Home / Health | 13        | Questionnaire, file metadata & streaming, timestamped notes CRUD, feedback, stats, health checks |
 
 ### 3.7 Course Generation Pipeline
 
@@ -490,16 +499,16 @@ Layered architecture: **Services → Custom Hooks → Pages → Reusable Compone
 
 ### 4.3 Main Pages
 
-| Page | Description |
-|------|-------------|
-| **Home** | Landing page: Hero, TrustedBy, HowItWorks, Features, SampleCourses, Statistics, Testimonials, FAQ |
-| **Courses** | Search, status filter, sort options, grid/list toggle |
-| **Course Details** | Hero card + expandable content accordion |
-| **Course Content** | Video player, quiz overlay, transcript/notes/materials tabs, mobile drawer sidebar |
-| **Generate** | Drag-and-drop PDF upload with 4-state workflow (Idle / In Progress / Failed / Complete) |
-| **Profile** | Gamified: XP, level badge, streaks, weekly activity chart, badges |
-| **Auth** | Split-layout login/signup with smart email validation & password strength |
-| **Onboarding** | Multi-step conditional questionnaire |
+| Page               | Description                                                                                       |
+| ------------------ | ------------------------------------------------------------------------------------------------- |
+| **Home**           | Landing page: Hero, TrustedBy, HowItWorks, Features, SampleCourses, Statistics, Testimonials, FAQ |
+| **Courses**        | Search, status filter, sort options, grid/list toggle                                             |
+| **Course Details** | Hero card + expandable content accordion                                                          |
+| **Course Content** | Video player, quiz overlay, transcript/notes/materials tabs, mobile drawer sidebar                |
+| **Generate**       | Drag-and-drop PDF upload with 4-state workflow (Idle / In Progress / Failed / Complete)           |
+| **Profile**        | Gamified: XP, level badge, streaks, weekly activity chart, badges                                 |
+| **Auth**           | Split-layout login/signup with smart email validation & password strength                         |
+| **Onboarding**     | Multi-step conditional questionnaire                                                              |
 
 ### 4.4 Performance & UX Features
 
@@ -561,15 +570,15 @@ A unified purple-gradient color palette, rounded components, generous spacing, p
 
 ## Technology Stack
 
-| Layer | Technology |
-|-------|-----------|
-| **Backend** | NestJS, TypeScript, PostgreSQL, TypeORM, Socket.IO, Passport.js, JWT, Zod, class-validator |
-| **AI Pipeline** | Azure Durable Functions, LangChain, Nunjucks, Playwright, FFmpeg, Azure AI Foundry (GPT models), Azure TTS, Azure Content Understanding, FAISS |
-| **Rendering** | Playwright (headless Chromium), FFmpeg, Azure Service Bus, Azure Blob Storage |
-| **Frontend** | React 19, TypeScript, Vite 7, Tailwind CSS v4, TanStack React Query v5, React Router v7, Video.js, Axios, Socket.io |
-| **Mobile** | Flutter (Dart), Android & iOS |
-| **Cloud** | Azure App Service, Azure Durable Functions, Azure Service Bus, Azure Blob Storage, Azure Database for PostgreSQL, Azure Container Apps, Azure AI Foundry, Microsoft Entra Managed Identity |
-| **Deployment** | Vercel (frontend), Azure (backend & services) |
+| Layer           | Technology                                                                                                                                                                                 |
+| --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **Backend**     | NestJS, TypeScript, PostgreSQL, TypeORM, Socket.IO, Passport.js, JWT, Zod, class-validator                                                                                                 |
+| **AI Pipeline** | Azure Durable Functions, LangChain, Nunjucks, Playwright, FFmpeg, Azure AI Foundry (GPT models), Azure TTS, Azure Content Understanding, FAISS                                             |
+| **Rendering**   | Playwright (headless Chromium), FFmpeg, Azure Service Bus, Azure Blob Storage                                                                                                              |
+| **Frontend**    | React 19, TypeScript, Vite 7, Tailwind CSS v4, TanStack React Query v5, React Router v7, Video.js, Axios, Socket.io                                                                        |
+| **Mobile**      | Flutter (Dart), Android & iOS                                                                                                                                                              |
+| **Cloud**       | Azure App Service, Azure Durable Functions, Azure Service Bus, Azure Blob Storage, Azure Database for PostgreSQL, Azure Container Apps, Azure AI Foundry, Microsoft Entra Managed Identity |
+| **Deployment**  | Vercel (frontend), Azure (backend & services)                                                                                                                                              |
 
 ---
 
@@ -608,5 +617,5 @@ This project is proprietary software. All rights reserved.
 
 ---
 
-> **Documentation source:** *GenLearn Graduation Project Book* — Mansoura University, Faculty of Engineering, Computer and Control Systems Department.
+> **Documentation source:** _GenLearn Graduation Project Book_ — Mansoura University, Faculty of Engineering, Computer and Control Systems Department.
 > **Maintainer:** Gen-Learn
