@@ -48,16 +48,8 @@ In addition to the AI pipeline, GenLearn emphasizes user-centered UI/UX design t
 
 **GenLearn team members:**
 
-- Omar Ahmed Ibrahim
-- Al-Zahraa Hassan Mohamed
-- Ziyad Mohamed Fouda
-- Mahmoud Hamdino Ibrahim
-- Menna Ahmed Mohamed Ali
-- Khaled Nashat Attallah
-- Abdallah Nabil Elsaid Agila
-- Mohamed Gamal Mansour
-- Mohamed Mahmoud Metwally
-- Mohamed Yasser Elshahaby
+| [![Mahmoud Serag](images/Team/Mahmoud%20Serag.jpeg) <br> **Mahmoud Serag**](https://github.com/mahmoudserrag) | [![Abdallah Nabil](images/Team/Abdallah%20Nabil.jpeg) <br> **Abdallah Nabil**](https://www.linkedin.com/in/0xabdallah-nabil/) | [![Omar Azzam](images/Team/Omar%20Azzam.jpeg) <br> **Omar Azzam**](https://www.linkedin.com/in/omar1azzam/) | [![Menna Abdelaziz](images/Team/Menna%20Abdelaziz.jpg) <br> **Menna Abdelaziz**](https://www.linkedin.com/in/menna-abdelaziz-964a87351/) | [![Al-Zahraa Elghandour](images/Team/Al-Zahraa%20Hassan.jpg) <br> **Al-Zahraa Elghandour**](https://www.linkedin.com/in/al-zahraa-elghandour-449620249/) |
+| [![Mohamed M. Metwally](images/Team/Mohamed%20Metwaly.jpeg) <br> **Mohamed M. Metwally**](https://www.linkedin.com/in/mohamed-m-metwally-profile/) | [![Mohamed Gamal](images/Team/Mohamed%20Gamal.jpeg) <br> **Mohamed Gamal**](https://www.linkedin.com/in/m0hamed-gamall/) | [![Ziyad Fouda](images/Team/Ziad%20Fouda.jpeg) <br> **Ziyad Fouda**](https://www.linkedin.com/in/zfouda/) | [![Khaled Nashat](images/Team/kHaled%20Nashat.jpeg) <br> **Khaled Nashat**](https://www.linkedin.com/in/khaled-nashat-a85193257/) | [![Mohamed Elshahaby](images/Team/Mohamed%20ELshahaby.jpeg) <br> **Mohamed Elshahaby**](https://www.linkedin.com/in/mohamedelshahabya852277/) |
 
 **Under the supervision of:**
 
