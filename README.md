@@ -48,8 +48,22 @@ In addition to the AI pipeline, GenLearn emphasizes user-centered UI/UX design t
 
 **GenLearn team members:**
 
-| [![Mahmoud Serag](images/Team/Mahmoud%20Serag.jpeg) <br> **Mahmoud Serag**](https://github.com/mahmoudserrag) | [![Abdallah Nabil](images/Team/Abdallah%20Nabil.jpeg) <br> **Abdallah Nabil**](https://www.linkedin.com/in/0xabdallah-nabil/) | [![Omar Azzam](images/Team/Omar%20Azzam.jpeg) <br> **Omar Azzam**](https://www.linkedin.com/in/omar1azzam/) | [![Menna Abdelaziz](images/Team/Menna%20Abdelaziz.jpg) <br> **Menna Abdelaziz**](https://www.linkedin.com/in/menna-abdelaziz-964a87351/) | [![Al-Zahraa Elghandour](images/Team/Al-Zahraa%20Hassan.jpg) <br> **Al-Zahraa Elghandour**](https://www.linkedin.com/in/al-zahraa-elghandour-449620249/) |
-| [![Mohamed M. Metwally](images/Team/Mohamed%20Metwaly.jpeg) <br> **Mohamed M. Metwally**](https://www.linkedin.com/in/mohamed-m-metwally-profile/) | [![Mohamed Gamal](images/Team/Mohamed%20Gamal.jpeg) <br> **Mohamed Gamal**](https://www.linkedin.com/in/m0hamed-gamall/) | [![Ziyad Fouda](images/Team/Ziad%20Fouda.jpeg) <br> **Ziyad Fouda**](https://www.linkedin.com/in/zfouda/) | [![Khaled Nashat](images/Team/kHaled%20Nashat.jpeg) <br> **Khaled Nashat**](https://www.linkedin.com/in/khaled-nashat-a85193257/) | [![Mohamed Elshahaby](images/Team/Mohamed%20ELshahaby.jpeg) <br> **Mohamed Elshahaby**](https://www.linkedin.com/in/mohamedelshahabya852277/) |
+<table align="center">
+  <tr>
+    <td align="center"><a href="https://github.com/mahmoudserrag"><img src="images/Team/Mahmoud%20Serag.jpeg" width="100px" alt="Mahmoud Serag"/><br /><sub><b>Mahmoud Serag</b></sub></a></td>
+    <td align="center"><a href="https://www.linkedin.com/in/0xabdallah-nabil/"><img src="images/Team/Abdallah%20Nabil.jpeg" width="100px" alt="Abdallah Nabil"/><br /><sub><b>Abdallah Nabil</b></sub></a></td>
+    <td align="center"><a href="https://www.linkedin.com/in/omar1azzam/"><img src="images/Team/Omar%20Azzam.jpeg" width="100px" alt="Omar Azzam"/><br /><sub><b>Omar Azzam</b></sub></a></td>
+    <td align="center"><a href="https://www.linkedin.com/in/menna-abdelaziz-964a87351/"><img src="images/Team/Menna%20Abdelaziz.jpg" width="100px" alt="Menna Abdelaziz"/><br /><sub><b>Menna Abdelaziz</b></sub></a></td>
+    <td align="center"><a href="https://www.linkedin.com/in/al-zahraa-elghandour-449620249/"><img src="images/Team/Al-Zahraa%20Hassan.jpg" width="100px" alt="Al-Zahraa Elghandour"/><br /><sub><b>Al-Zahraa Elghandour</b></sub></a></td>
+  </tr>
+  <tr>
+    <td align="center"><a href="https://www.linkedin.com/in/mohamed-m-metwally-profile/"><img src="images/Team/Mohamed%20Metwaly.jpeg" width="100px" alt="Mohamed M. Metwally"/><br /><sub><b>Mohamed M. Metwally</b></sub></a></td>
+    <td align="center"><a href="https://www.linkedin.com/in/m0hamed-gamall/"><img src="images/Team/Mohamed%20Gamal.jpeg" width="100px" alt="Mohamed Gamal"/><br /><sub><b>Mohamed Gamal</b></sub></a></td>
+    <td align="center"><a href="https://www.linkedin.com/in/zfouda/"><img src="images/Team/Ziad%20Fouda.jpeg" width="100px" alt="Ziyad Fouda"/><br /><sub><b>Ziyad Fouda</b></sub></a></td>
+    <td align="center"><a href="https://www.linkedin.com/in/khaled-nashat-a85193257/"><img src="images/Team/kHaled%20Nashat.jpeg" width="100px" alt="Khaled Nashat"/><br /><sub><b>Khaled Nashat</b></sub></a></td>
+    <td align="center"><a href="https://www.linkedin.com/in/mohamedelshahabya852277/"><img src="images/Team/Mohamed%20ELshahaby.jpeg" width="100px" alt="Mohamed Elshahaby"/><br /><sub><b>Mohamed Elshahaby</b></sub></a></td>
+  </tr>
+</table>
 
 **Under the supervision of:**
 
